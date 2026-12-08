@@ -1,146 +1,129 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070b18">
-<title>ST Sobhan | Local Admin Editor</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ST SOBHAN — Visual Admin Studio</title>
 <style>
-:root{color-scheme:dark;--bg:#070b18;--panel:#101a31;--line:#263b60;--muted:#9aaccb;--text:#edf5ff;--blue:#238cff;--cyan:#36d9ed;--pink:#db55c5}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 10% -10%,#16315a 0,transparent 65%),radial-gradient(700px 500px at 100% 0,#291b51 0,transparent 65%),var(--bg);color:var(--text);font:15px/1.55 system-ui,"Hind Siliguri",sans-serif;min-height:100vh}
-.wrap{max-width:1050px;margin:auto;padding:24px 16px 70px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.brand{font-weight:900;letter-spacing:.04em;font-size:1.15rem}.sub{color:var(--muted);font-size:.88rem}
-.panel{background:linear-gradient(145deg,rgba(18,29,54,.96),rgba(9,15,31,.96));border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 18px 50px -30px #000}
-h1{font-size:clamp(1.35rem,4vw,2rem);margin:0 0 4px}h2{font-size:1.05rem;margin:0 0 12px}.note{color:#c2d2ed;background:rgba(35,140,255,.09);border:1px solid rgba(35,140,255,.25);padding:12px 14px;border-radius:14px;margin:14px 0}
-.warn{color:#ffe4b1;background:rgba(255,177,59,.08);border:1px solid rgba(255,177,59,.28);padding:12px 14px;border-radius:14px;margin:14px 0}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-button,.filebtn{border:1px solid #35527e;border-radius:12px;padding:11px 15px;background:#152849;color:#fff;font-weight:750;cursor:pointer}
-button.primary{background:linear-gradient(135deg,#167df3,#5146c9);border-color:#5b9cff;box-shadow:0 8px 22px -12px #168dff}
-button.active{background:#1d5a91;border-color:#51c9ed}button.danger{background:#3a1828;border-color:#79344c;color:#ffd8e5}
-button:disabled{opacity:.4;cursor:not-allowed}input,textarea,select{width:100%;background:#080f20;border:1px solid #2a4268;border-radius:10px;padding:10px 11px;color:#f2f7ff;font:inherit;min-width:0}
-input[type=file]{display:none}label{display:block;color:#b9cbe8;font-size:.8rem;font-weight:700;margin:10px 0 5px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{min-width:0}.field.full{grid-column:1/-1}
-.item{border:1px solid #293f62;border-radius:17px;padding:14px;margin:12px 0;background:rgba(5,12,27,.55)}
-.itemhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.itemhead strong{font-size:.98rem}
-.preview{width:52px;height:52px;object-fit:cover;border-radius:14px;border:1px solid #45618c;background:#080e1e}
-.small{font-size:.78rem;color:var(--muted)}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.status{font-size:.86rem;color:#a8f2d0;min-height:1.3em}.empty{padding:18px;color:var(--muted);text-align:center;border:1px dashed #35527e;border-radius:14px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.wrap{padding:16px 12px 50px}.panel{padding:14px}.item{padding:12px}}
+:root{color-scheme:dark;--bg:#070b18;--panel:#111a30;--line:#263957;--cyan:#20dfff;--muted:#9aacc8;--pink:#c45bff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#14234a,#070b18 48%);color:#edf5ff;font:15px system-ui,"Noto Sans Bengali",sans-serif}
+header{position:sticky;top:0;z-index:9;background:#091225ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.05em}.brand span{color:var(--cyan)}button,.btn{border:1px solid #315071;background:linear-gradient(135deg,#17365a,#282050);color:#fff;padding:10px 14px;border-radius:12px;font-weight:750;cursor:pointer}button.primary{background:linear-gradient(120deg,#087eaa,#6740ba);border-color:#5acdf4}button.danger{background:#4a1d32;border-color:#a64c6a}
+main{max-width:1500px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(280px,370px) minmax(0,1fr);gap:16px}
+.panel{background:#0e1729eF;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005;min-width:0}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:18px 0 8px;color:#8feaff}
+p,.hint{color:var(--muted);font-size:13px;line-height:1.55}.field{display:block;margin:10px 0}.field span{display:block;color:#a9bedb;font-size:12px;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;padding:10px 11px;border:1px solid #304562;border-radius:10px;background:#081020;color:#fff;outline:none}.field textarea{min-height:75px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.status{padding:9px 11px;background:#081020;border:1px solid var(--line);border-radius:10px;color:#a8c3df;font-size:12px;overflow-wrap:anywhere}
+.preview-wrap{height:calc(100vh - 112px);min-height:620px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#02030a}.preview-wrap iframe{width:100%;height:100%;border:0;background:#02030a}
+.list{display:grid;gap:8px;margin-top:10px}.item{padding:10px;border:1px solid #2b405e;border-radius:12px;background:#0a1222;display:flex;align-items:center;gap:8px}.item b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.item button{padding:7px 10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{font-size:12px;padding:8px 10px}.tabs button.active{border-color:var(--cyan);color:var(--cyan)}
+#editor{display:none;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}#editor.open{display:block}
+#toast{position:fixed;z-index:30;bottom:18px;left:50%;transform:translateX(-50%);background:#102b3c;border:1px solid var(--cyan);border-radius:12px;padding:11px 16px;display:none;max-width:90vw}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:10px}.preview-wrap{height:72vh;min-height:520px}header{position:relative}}
 </style>
 </head>
 <body>
-<div class="wrap">
- <div class="top"><div><div class="brand">𝐒𝐓 ꜱᴏʙʜᴀɴ 🇯🇵</div><div class="sub">Local Admin Editor · Public site settings</div></div><span class="small">GitHub / Render workflow</span></div>
- <section class="panel">
-  <h1>Website Admin Editor</h1>
-  <p class="sub">প্রথমে আপনার বর্তমান <b>index.html</b> ফাইলটি এখানে দিন। তারপর অ্যাপের নাম, ছবি, লিংক বা Top Up কার্ড পরিবর্তন করে নতুন public ফাইল ডাউনলোড করুন।</p>
-  <div class="note">এই Admin ফাইলটি আপনার ব্রাউজারেই কাজ করে। কোনো সার্ভার, ডাটাবেস বা API key লাগে না। পরিবর্তন শেষে নতুন <b>index.html</b> GitHub-এ আপলোড করলে Render-এ সাইট আপডেট হবে।</div>
-  <div class="warn">এটি লোকাল ফাইল-এডিটর, লাইভ ওয়েবসাইটে সরাসরি পরিবর্তন করে না এবং এটি password-protected server admin নয়। নিরাপত্তার জন্য admin.html-কে public ওয়েবসাইটের ম্যানেজমেন্ট লগইন হিসেবে ব্যবহার করবেন না।</div>
-  <div class="row"><label class="filebtn" for="siteFile">বর্তমান index.html নির্বাচন করুন</label><input id="siteFile" type="file" accept=".html,text/html"><span id="fileName" class="small">এখনো ফাইল নির্বাচন করা হয়নি</span></div>
-  <div id="loadStatus" class="status"></div>
- </section>
- <div class="tabs">
-  <button class="tab active" data-tab="SOCIAL">Social Apps</button>
-  <button class="tab" data-tab="CONTACT">Contact Apps</button>
-  <button class="tab" data-tab="PROJECTS">Top Up / Projects</button>
- </div>
- <section class="panel">
-  <div class="row" style="justify-content:space-between"><div><h2 id="sectionTitle">Social Apps</h2><p class="sub" id="sectionDesc">Social media card-এর নাম, ছবি ও লিংক পরিবর্তন করুন।</p></div><button id="addItem" class="primary" disabled>＋ Add App</button></div>
-  <div id="items"><div class="empty">আগে আপনার index.html ফাইলটি নির্বাচন করুন।</div></div>
- </section>
- <section class="panel">
-  <div class="row" style="justify-content:space-between">
-   <div><h2>Export Public Website</h2><p class="sub">সব পরিবর্তন public HTML ফাইলে বসিয়ে ডাউনলোড করুন।</p></div>
-   <button id="export" class="primary" disabled>Download index.html</button>
-  </div>
-  <div id="exportStatus" class="status"></div>
- </section>
+<header><div class="brand">𝐒𝐓 ꜱᴏʙʜᴀɴ 🇯🇵 <span>ADMIN STUDIO</span></div><div class="row" style="flex:0 1 auto"><button id="loadBtn">GitHub থেকে Load</button><button class="primary" id="saveBtn">GitHub-এ Save / Publish</button></div></header>
+<main>
+<section class="panel">
+<h2>🔐 GitHub সংযোগ</h2>
+<p>এই Admin Studio তোমার মূল ওয়েবসাইটের কপি Preview করবে। পরিবর্তন GitHub-এর index.html-এ Commit হবে। Token শুধু এই পেজ খোলা থাকা অবস্থায় ব্যবহার হবে; Local Storage-এ রাখা হবে না।</p>
+<label class="field"><span>GitHub Personal Access Token (Contents: Read & Write)</span><input id="token" type="password" autocomplete="off" placeholder="github_pat_..."></label>
+<div class="row"><label class="field"><span>Owner</span><input id="owner" value="stsobhan2-glitch"></label><label class="field"><span>Repository</span><input id="repo" value="st-sobhan-website"></label></div>
+<div class="row"><label class="field"><span>Branch</span><input id="branch" value="main"></label><label class="field"><span>File path</span><input id="path" value="index.html"></label></div>
+<div class="status" id="status">প্রথমে Token দিয়ে “GitHub থেকে Load” চাপো।</div>
+<h3>✏️ ওয়েবসাইট এডিট</h3>
+<p>Preview-এর মধ্যে যে Social, Contact, Project, Gaming বা Profile অংশে পেন্সিল দেখা যাবে, সেটিতে চাপ দিলেই এখানে Edit Form খুলবে। নতুন অ্যাপ যোগ করতে নিচের Add বাটন ব্যবহার করো।</p>
+<div class="tabs">
+<button data-tab="SOCIAL" class="active">Social</button><button data-tab="CONTACT">Contact</button><button data-tab="PROJECTS">Projects</button><button data-tab="PROFILE">Profile</button><button data-tab="GAMING">Gaming</button><button data-tab="PAYMENT">Payment</button>
 </div>
+<div id="records"></div>
+<div id="editor">
+<h3 id="editTitle">Edit item</h3>
+<div id="fields"></div>
+<div class="row"><button class="primary" id="applyEdit">Preview-তে Apply</button><button id="cancelEdit">Cancel</button></div>
+</div>
+<h3>কাজের নিয়ম</h3>
+<p>১) GitHub Token তৈরি করে এখানে দেবে। ২) Load করে ওয়েবসাইট আনবে। ৩) Preview-তে পেন্সিল বা বাম পাশের তালিকা থেকে Edit করবে। ৪) Save / Publish চাপলে GitHub-এ নতুন Commit হবে। Render Auto Deploy চালু থাকলে সাইট নিজে থেকেই আপডেট হবে।</p>
+<p><b>নিরাপত্তা:</b> Token কাউকে দেবে না, স্ক্রিনশটে দেখাবে না। কাজ শেষে এই Admin পেজ বন্ধ করে দাও। Public GitHub Pages-এ এই ফাইল প্রকাশ কোরো না; Render-এর private/unpublished admin URL বা লোকাল কপি ব্যবহার করাই নিরাপদ।</p>
+</section>
+<section class="panel"><div class="row" style="justify-content:space-between"><h2>🌐 Live Website Preview</h2><button id="refreshPreview">Preview Refresh</button></div><div class="preview-wrap"><iframe id="preview" title="Website preview"></iframe></div></section>
+</main>
+<div id="toast"></div>
 <script>
 (function(){
 'use strict';
-var sourceText='',config=null,current='SOCIAL',fileName='index.html';
-var $=function(s){return document.querySelector(s)};
-var labels={SOCIAL:['Social Apps','Social media card-এর নাম, ছবি ও লিংক পরিবর্তন করুন।'],CONTACT:['Contact Apps','WhatsApp, Telegram, Call, IMO ও Email-এর তথ্য পরিবর্তন করুন।'],PROJECTS:['Top Up / Projects','Top Up অ্যাপের নাম, আইকন ছবি, ওয়েবসাইট লিংক ও বিবরণ পরিবর্তন করুন।']};
-function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])})}
-function readFile(file){
- if(!file)return;
- fileName=file.name||'index.html';$('#fileName').textContent=fileName;
- var r=new FileReader();r.onload=function(){
-  sourceText=String(r.result||'');
-  var a=sourceText.indexOf('/* ST_ADMIN_CONFIG_START */'),b=sourceText.indexOf('/* ST_ADMIN_CONFIG_END */');
-  if(a<0||b<a){$('#loadStatus').textContent='এই HTML ফাইলে Admin Config marker নেই। Admin দিয়ে export করা public index.html নির্বাচন করুন।';config=null;refresh();return}
-  var block=sourceText.slice(a,b);
-  var match=block.match(/var ST_ADMIN_CONFIG\s*=\s*([\s\S]*?);\s*var SOCIAL\s*=/);
-  if(!match){$('#loadStatus').textContent='Config পড়া যায়নি। সঠিক public index.html নির্বাচন করুন।';config=null;refresh();return}
-  try{config=JSON.parse(match[1]);if(!config.SOCIAL||!config.CONTACT||!config.PROJECTS)throw new Error('Missing config');$('#loadStatus').textContent='ফাইল লোড হয়েছে। এখন পরিবর্তন করতে পারবেন।';$('#exportStatus').textContent='';refresh()}
-  catch(e){config=null;$('#loadStatus').textContent='Config format সঠিক নয়। মূল index.html আবার নির্বাচন করুন।';refresh()}
- };r.onerror=function(){$('#loadStatus').textContent='ফাইল পড়া যায়নি। আবার চেষ্টা করুন।'};r.readAsText(file);
+const $=s=>document.querySelector(s);
+let source='',sha='',config=null,activeTab='SOCIAL',editing=null,extra={profile:null,ffuid:null,pubguid:null,bkash:null,nagad:null},previewReady=false;
+const status=t=>$('#status').textContent=t;
+const toast=t=>{let e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2600)};
+const api=()=>`https://api.github.com/repos/${encodeURIComponent($('#owner').value.trim())}/${encodeURIComponent($('#repo').value.trim())}/contents/${$('#path').value.split('/').map(encodeURIComponent).join('/')}`;
+function b64decode(b){const bin=atob(b.replace(/\n/g,''));const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes)}
+function b64encode(t){const bytes=new TextEncoder().encode(t);let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(bin)}
+function parseConfig(){const m=source.match(/\/\* ST_ADMIN_CONFIG_START \*\/\s*var ST_ADMIN_CONFIG = (\{[\s\S]*?\});\s*var SOCIAL/);if(!m)throw Error('index.html-এ ST_ADMIN_CONFIG পাওয়া যায়নি। সঠিক index.html ব্যবহার করো।');config=JSON.parse(m[1]);}
+function replaceConfig(){const json=JSON.stringify(config);source=source.replace(/(\/\* ST_ADMIN_CONFIG_START \*\/\s*var ST_ADMIN_CONFIG = )(\{[\s\S]*?\})(;\s*var SOCIAL)/,(_,a,b,c)=>a+json+c);}
+function readExtra(){const get=id=>{let m=source.match(new RegExp('id="'+id+'"[^>]*>([^<]*)<'));return m?m[1]:''};extra.ffuid=get('ff-uid-text');extra.pubguid=get('pubg-uid-text');let nums=[...source.matchAll(/num:'([^']+)'/g)];extra.bkash=nums[0]?.[1]||'';extra.nagad=nums[1]?.[1]||extra.bkash;let m=source.match(/(<img class="pimg"[^>]*src=")(data:image\/[^"]+)/);extra.profile=m?m[2]:'';}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function load(){
+ const token=$('#token').value.trim();if(!token){status('GitHub Token দিতে হবে।');return}
+ status('GitHub থেকে index.html আনা হচ্ছে…');
+ try{let headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};let r=await fetch(api()+'?ref='+encodeURIComponent($('#branch').value.trim()),{headers});let j=await r.json();if(!r.ok)throw Error(j.message||'GitHub থেকে ফাইল পাওয়া যায়নি');sha=j.sha;let raw=await fetch(api()+'?ref='+encodeURIComponent($('#branch').value.trim()),{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github.raw','X-GitHub-Api-Version':'2022-11-28'}});if(!raw.ok)throw Error('মূল HTML ফাইল পড়া যায়নি');source=await raw.text();parseConfig();readExtra();renderList();renderPreview();status('Connected ✓ GitHub থেকে মূল index.html Load হয়েছে।');}
+ catch(e){status('Load Error: '+e.message)}
 }
-function fieldsFor(item,project){
- var fields=project?[['name','Project name'],['domain','Display domain'],['url','Website link'],['description','Description'],['button','Button text'],['badges','Badges (comma separated)']]:
- [['n','App name'],['h','Username / short line'],['d','Description'],['u','App link'],['k','Icon key (facebook, instagram, youtube, telegram, custom…)'],['cls','Icon style (ig, tt, dark, raw — optional)'],['b','Main color (#hex)'],['b2','Second color (#hex)']];
- var html='<div class="grid">';
- fields.forEach(function(f){
-  var value=item[f[0]];if(f[0]==='badges')value=(value||[]).join(', ');
-  html+='<div class="field '+(f[0]==='url'||f[0]==='u'||f[0]==='description'||f[0]==='d'||f[0]==='badges'?'full':'')+'"><label>'+esc(f[1])+'</label><input data-field="'+f[0]+'" value="'+esc(value||'')+'" placeholder="'+esc(f[1])+'"></div>';
- });
- var imgKey=project?'image':'icon',img=item[imgKey]||'';
- html+='<div class="field full"><label>Icon / App photo (image URL বা upload)</label><input data-field="'+imgKey+'" value="'+(img&&!img.startsWith('data:')?esc(img):'')+'" placeholder="'+(img.startsWith('data:')?'Embedded image আছে — নতুন ছবি upload করলে বদলাবে':'https://.../icon.png')+'"><div class="row" style="margin-top:8px"><img class="preview" src="'+(img?esc(img):'')+'" alt="" onerror="this.style.visibility=\'hidden\'"><label class="filebtn">ছবি Upload<input type="file" accept="image/*" data-image="'+imgKey+'"></label><span class="small">'+(img.startsWith('data:')?'বর্তমান embedded ছবি':'PNG / JPG / WebP')+'</span></div></div>';
- if(!project)html+='<div class="field"><label><input type="checkbox" data-field="go" style="width:auto" '+(item.go?'checked':'')+'> Open through site loader</label></div><div class="field"><label><input type="checkbox" data-field="blank" style="width:auto" '+(item.blank?'checked':'')+'> Open in new tab</label></div>';
- html+='</div>';
- return html;
+function renderPreview(){
+ let injected=`<style id="st-admin-overlay">.st-pencil{position:absolute!important;z-index:999999!important;right:5px!important;top:5px!important;width:34px!important;height:34px!important;border-radius:50%!important;background:#06a9d4!important;color:#fff!important;border:2px solid #fff!important;box-shadow:0 3px 15px #000!important;display:grid!important;place-items:center!important;font:20px Arial!important;cursor:pointer!important}.st-editable{position:relative!important;outline:1px dashed #20dfff!important;outline-offset:2px!important}</style><script>(function(){function add(el,type,index){if(el.querySelector(':scope > .st-pencil'))return;el.classList.add('st-editable');var b=document.createElement('button');b.className='st-pencil';b.type='button';b.title='Edit';b.textContent='✎';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();parent.postMessage({stAdminEdit:true,type:type,index:index},'*')});el.appendChild(b)}function scan(){document.querySelectorAll('#apps .aw').forEach((e,i)=>add(e,'SOCIAL',i));document.querySelectorAll('#contacts .aw').forEach((e,i)=>add(e,'CONTACT',i));document.querySelectorAll('#gallery .proj-card').forEach((e,i)=>add(e,'PROJECTS',i));document.querySelectorAll('#gaming .gc').forEach((e,i)=>add(e,'GAMING',i));var p=document.querySelector('#holo .ph');if(p)add(p,'PROFILE',0);document.querySelectorAll('#pay .pp-m').forEach((e,i)=>add(e,'PAYMENT',i));}window.addEventListener('load',function(){scan();setTimeout(scan,900);setTimeout(scan,2500)});new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});})();<\/script>`;
+ let doc=source.replace('</body>',injected+'</body>');
+ $('#preview').srcdoc=doc;previewReady=true;
 }
-function render(){
- $('#sectionTitle').textContent=labels[current][0];$('#sectionDesc').textContent=labels[current][1];
- var list=config&&config[current]||[];$('#items').innerHTML='';
- if(!config){$('#items').innerHTML='<div class="empty">আগে index.html নির্বাচন করুন।</div>';return}
- if(!list.length){$('#items').innerHTML='<div class="empty">এখানে এখনো কোনো item নেই। Add App চাপুন।</div>';return}
- list.forEach(function(item,i){
-  var card=document.createElement('div');card.className='item';
-  var title=current==='PROJECTS'?(item.name||'Project'):(item.n||'App');
-  card.innerHTML='<div class="itemhead"><strong>'+esc(title)+'</strong><button class="danger" data-remove="'+i+'">Remove</button></div>'+fieldsFor(item,current==='PROJECTS');
-  $('#items').appendChild(card);
- });
+window.addEventListener('message',e=>{if(e.data&&e.data.stAdminEdit){activeTab=e.data.type;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===activeTab));renderList();if(activeTab==='GAMING'||activeTab==='PROFILE'||activeTab==='PAYMENT'){openSpecial(activeTab)}else openEdit(activeTab,e.data.index)}});
+function renderList(){
+ const root=$('#records');root.innerHTML='';
+ if(['SOCIAL','CONTACT','PROJECTS'].includes(activeTab)){
+  (config?.[activeTab]||[]).forEach((o,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<b>${esc(o.n||o.name||'Unnamed')}</b><button data-edit="${i}">✎ Edit</button><button class="danger" data-del="${i}">Delete</button>`;root.appendChild(d)});
+  let add=document.createElement('button');add.className='primary';add.style.marginTop='10px';add.textContent='+ নতুন '+(activeTab==='PROJECTS'?'Project':'App');add.onclick=()=>openEdit(activeTab,-1);root.appendChild(add);
+ }else{root.innerHTML='<p>Preview-তে সংশ্লিষ্ট পেন্সিল চাপো, অথবা নিচের Edit বাটন ব্যবহার করো।</p><button class="primary" id="specialEdit">Edit '+activeTab+'</button>';$('#specialEdit').onclick=()=>openSpecial(activeTab)}
+ root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEdit(activeTab,+b.dataset.edit));
+ root.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('এই আইটেমটি মুছে ফেলবে?')){config[activeTab].splice(+b.dataset.del,1);renderList();renderPreview()}});
 }
-function refresh(){var ready=!!config;$('#addItem').disabled=!ready;$('#export').disabled=!ready;render()}
-function updateItem(i,key,value){if(!config||!config[current]||!config[current][i])return;config[current][i][key]=value;var h=$('.item:nth-child('+(i+1)+') .itemhead strong');if(h&&(key==='n'||key==='name'))h.textContent=value}
-$('#siteFile').addEventListener('change',function(){readFile(this.files&&this.files[0])});
-document.querySelectorAll('.tab').forEach(function(btn){btn.addEventListener('click',function(){if(!config)return;current=btn.dataset.tab;document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x===btn)});render()})});
-$('#addItem').addEventListener('click',function(){
- if(!config)return;
- if(current==='PROJECTS')config.PROJECTS.push({name:'New Project',domain:'example.com',url:'https://example.com',description:'Project description',button:'Launch Project',badges:['WEB APP'],image:''});
- else config[current].push({k:'custom',n:'New App',h:'@username',d:'App description',u:'https://example.com',b:'#238cff',b2:'#174a9b',icon:'',go:1});
- render();
-});
-$('#items').addEventListener('input',function(e){
- var card=e.target.closest('.item');if(!card)return;var cards=Array.prototype.slice.call($('#items').children),i=cards.indexOf(card),key=e.target.dataset.field;if(!key||e.target.type==='file'||e.target.type==='checkbox')return;
- var val=e.target.value;if(current==='PROJECTS'&&key==='badges')val=val.split(',').map(function(x){return x.trim()}).filter(Boolean);
- updateItem(i,key,val);
-});
-$('#items').addEventListener('change',function(e){
- var card=e.target.closest('.item');if(!card)return;var cards=Array.prototype.slice.call($('#items').children),i=cards.indexOf(card);
- if(e.target.type==='checkbox'){updateItem(i,e.target.dataset.field,e.target.checked?1:0);return}
- if(e.target.type==='file'&&e.target.files&&e.target.files[0]){
-  var key=e.target.dataset.image,reader=new FileReader();reader.onload=function(){updateItem(i,key,String(reader.result));render()};reader.readAsDataURL(e.target.files[0]);
- }
-});
-$('#items').addEventListener('click',function(e){
- var btn=e.target.closest('[data-remove]');if(!btn||!config)return;var i=+btn.dataset.remove;if(!confirm('এই item মুছে ফেলবেন?'))return;config[current].splice(i,1);render();
-});
-$('#export').addEventListener('click',function(){
- if(!config||!sourceText)return;
- var start='/* ST_ADMIN_CONFIG_START */',end='/* ST_ADMIN_CONFIG_END */',a=sourceText.indexOf(start),b=sourceText.indexOf(end);
- if(a<0||b<a){$('#exportStatus').textContent='মূল HTML-এ config section পাওয়া যায়নি।';return}
- var safeJson=JSON.stringify(config).replace(/</g,'\\u003c');
- var block=start+'\nvar ST_ADMIN_CONFIG = '+safeJson+';\nvar SOCIAL = ST_ADMIN_CONFIG.SOCIAL;\nvar CONTACT = ST_ADMIN_CONFIG.CONTACT;\nvar PROJECTS = ST_ADMIN_CONFIG.PROJECTS;\n'+end;
- var output=sourceText.slice(0,a)+block+sourceText.slice(b+end.length);
- var blob=new Blob([output],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),aTag=document.createElement('a');
- aTag.href=url;aTag.download='index.html';document.body.appendChild(aTag);aTag.click();aTag.remove();setTimeout(function(){URL.revokeObjectURL(url)},1500);
- $('#exportStatus').textContent='নতুন index.html ডাউনলোড শুরু হয়েছে। GitHub-এ পুরোনো index.html-এর বদলে এটি upload করুন।';
-});
-refresh();
+function field(label,key,value,type='text',placeholder=''){return `<label class="field"><span>${label}</span>${type==='textarea'?`<textarea data-key="${key}" placeholder="${placeholder}">${esc(value)}</textarea>`:`<input data-key="${key}" type="${type}" value="${esc(value)}" placeholder="${placeholder}">`}</label>`}
+function openEdit(type,index){
+ const arr=config[type],isNew=index<0,o=isNew?{k:'custom',n:'New App',h:'',d:'',u:'https://',b:'#19aaff',b2:'#3155cc'}:arr[index];editing={type,index};
+ $('#editTitle').textContent=(isNew?'নতুন যোগ করুন: ':'Edit: ')+(o.n||o.name||type);
+ let fields=field('Name','n',o.n||o.name||'')+field('Subtitle / Handle','h',o.h||o.domain||'')+field('Description','d',o.d||o.description||'','textarea')+field('Link / URL','u',o.u||o.url||'')+field('Button text (Project)','button',o.button||'Launch Project')+field('Background color','b',o.b||'#19aaff')+field('Second color','b2',o.b2||'#3155cc')+field('CSS icon key (optional)','k',o.k||'custom')+field('Logo image URL (optional)','image',type==='PROJECTS'?(o.image||''):(o.icon||''))+field('Upload logo image','upload','','file');
+ $('#fields').innerHTML=fields;$('#editor').classList.add('open');
+}
+function openSpecial(type){
+ editing={type,index:0};let fields='';
+ if(type==='PROFILE')fields=field('Profile picture URL (or upload below)','profile',extra.profile||'')+field('Upload profile picture','upload','','file');
+ if(type==='GAMING')fields=field('Free Fire UID','ffuid',extra.ffuid||'')+field('PUBG Mobile UID','pubguid',extra.pubguid||'');
+ if(type==='PAYMENT')fields=field('bKash number','bkash',extra.bkash||'')+field('Nagad number','nagad',extra.nagad||'');
+ $('#editTitle').textContent='Edit '+type;$('#fields').innerHTML=fields;$('#editor').classList.add('open');
+}
+$('#fields').addEventListener('change',e=>{if(e.target.dataset.key==='upload'&&e.target.files[0]){let reader=new FileReader();reader.onload=()=>{let target=$('#fields [data-key="'+(editing.type==='PROFILE'?'profile':'image')+'"]');if(target)target.value=reader.result};reader.readAsDataURL(e.target.files[0])}});
+$('#applyEdit').onclick=()=>{
+ if(!editing)return;let type=editing.type,vals={};$('#fields').querySelectorAll('[data-key]').forEach(e=>{if(e.type!=='file')vals[e.dataset.key]=e.value});
+ if(['SOCIAL','CONTACT','PROJECTS'].includes(type)){
+  let o=editing.index<0?{}:config[type][editing.index];if(type==='PROJECTS'){o.name=vals.n;o.domain=vals.h;o.description=vals.d;o.url=vals.u;o.button=vals.button||'Launch Project';o.image=vals.image}else{o.n=vals.n;o.h=vals.h;o.d=vals.d;o.u=vals.u;o.k=vals.k||'custom';o.icon=vals.image||''}
+  o.b=vals.b||'#19aaff';o.b2=vals.b2||'#3155cc';if(editing.index<0)config[type].push(o);
+ }else if(type==='PROFILE'){extra.profile=vals.profile}
+ else if(type==='GAMING'){extra.ffuid=vals.ffuid;extra.pubguid=vals.pubguid}
+ else if(type==='PAYMENT'){extra.bkash=vals.bkash;extra.nagad=vals.nagad}
+ $('#editor').classList.remove('open');renderList();renderPreview();toast('Preview-তে পরিবর্তন দেখা যাবে। Save করতে GitHub-এ Save চাপো।');
+};
+$('#cancelEdit').onclick=()=>$('#editor').classList.remove('open');
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('#editor').classList.remove('open');renderList()});
+function applyExtra(){
+ if(extra.profile){let done=false;source=source.replace(/(<img class="pimg"[^>]*src=")[^"]+(")/,(_,a,b)=>{done=true;return a+extra.profile+b});if(!done)throw Error('Profile image slot পাওয়া যায়নি');}
+ if(extra.ffuid)source=source.replace(/(<div class="uid" id="ff-uid-text">)[^<]*/,`$1${extra.ffuid.replace(/[&<>]/g,'')}`);
+ if(extra.pubguid)source=source.replace(/(<div class="uid" id="pubg-uid-text">)[^<]*/,`$1${extra.pubguid.replace(/[&<>]/g,'')}`);
+ if(extra.bkash)source=source.replace(/(bkash:\{[^}]*?num:')[^']+/,`$1${extra.bkash.replace(/'/g,'')}`);
+ if(extra.nagad)source=source.replace(/(nagad:\{[^}]*?num:')[^']+/,`$1${extra.nagad.replace(/'/g,'')}`);
+}
+async function save(){
+ const token=$('#token').value.trim();if(!token||!sha){status('আগে Token দিয়ে GitHub থেকে Load করো।');return}
+ try{replaceConfig();applyExtra();status('GitHub-এ Commit পাঠানো হচ্ছে…');let r=await fetch(api(),{method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'},body:JSON.stringify({message:'Update ST Sobhan website from Admin Studio',content:b64encode(source),sha:sha,branch:$('#branch').value.trim()})});let j=await r.json();if(!r.ok)throw Error(j.message||'Commit failed');sha=j.content.sha;status('সফল! GitHub-এ Commit হয়েছে। Render Auto Deploy হলে কিছুক্ষণের মধ্যে Live site আপডেট হবে।');toast('GitHub-এ Save সফল হয়েছে ✓');renderPreview();}
+ catch(e){status('Save Error: '+e.message)}
+}
+$('#loadBtn').onclick=load;$('#saveBtn').onclick=save;$('#refreshPreview').onclick=renderPreview;
 })();
 </script>
-</body>
-</html>
+</body></html>
